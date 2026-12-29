@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Student Results{% endblock %}
+{% block content %}
+<section class="summary-grid">
+    <article class="summary-card"><span>Total Students</span><strong>{{ summary.total_students }}</strong></article>
+    <article class="summary-card"><span>Passed</span><strong>{{ summary.passed }}</strong></article>
+    <article class="summary-card"><span>Failed</span><strong>{{ summary.failed }}</strong></article>
+    <article class="summary-card"><span>Average Percentage</span><strong>{{ summary.average }}%</strong></article>
+</section>
+
+<section class="panel">
+    <h2>Student Records</h2>
+    <form class="search-form" method="get" action="{{ url_for('dashboard') }}">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search by name or roll number">
+        <button class="button" type="submit">Search</button>
+        <a class="button button-light" href="{{ url_for('dashboard') }}">Reset</a>
+    </form>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No</th><th>Name</th><th>Semester</th><th>Total</th>
+                    <th>Percentage</th><th>Grade</th><th>Result</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student["Roll No"] }}</td>
+                    <td>{{ student["Name"] }}</td>
+                    <td>{{ student["Semester"] }}</td>
+                    <td>{{ student["Total"] }}</td>
+                    <td>{{ student["Percentage"] }}%</td>
+                    <td>{{ student["Grade"] }}</td>
+                    <td><span class="status {{ student['Result'] }}">{{ student["Result"] }}</span></td>
+                    <td>
+                        <div class="actions">
+                            <a href="{{ url_for('student_details', roll_no=student['Roll No']) }}">View</a>
+                            <a href="{{ url_for('edit_student', roll_no=student['Roll No']) }}">Edit</a>
+                            <form method="post"
+                                  action="{{ url_for('delete_student', roll_no=student['Roll No']) }}"
+                                  onsubmit="return confirm('Delete this student record?');">
+                                <button class="button button-danger" type="submit">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="8" class="empty">No records found. Click “Add Student” to begin.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% if chart_exists %}
+<section class="panel">
+    <h2>Student Result Visualization</h2>
+    <img class="chart" src="{{ url_for('static', filename='results_chart.png') }}"
+         alt="Bar chart of student percentages">
+</section>
+{% endif %}
+{% endblock %}

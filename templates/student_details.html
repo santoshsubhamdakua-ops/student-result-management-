@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Student Details | Student Results{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Student Result Details</h2>
+    <div class="details-grid">
+        <p><b>Name:</b> {{ student["Name"] }}</p>
+        <p><b>Roll Number:</b> {{ student["Roll No"] }}</p>
+        <p><b>Department:</b> {{ student["Department"] }}</p>
+        <p><b>Semester:</b> {{ student["Semester"] }}</p>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Subject</th><th>Marks</th></tr></thead>
+            <tbody>
+                {% for subject in subjects %}
+                <tr><td>{{ subject }}</td><td>{{ student[subject] }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="result-summary">
+        <p><b>Total:</b> {{ student["Total"] }} / {{ subjects|length * 100 }}</p>
+        <p><b>Percentage:</b> {{ student["Percentage"] }}%</p>
+        <p><b>Grade:</b> {{ student["Grade"] }}</p>
+        <p><b>Result:</b> <span class="status {{ student['Result'] }}">{{ student["Result"] }}</span></p>
+    </div>
+
+    <div class="form-actions">
+        <a class="button" href="{{ url_for('edit_student', roll_no=student['Roll No']) }}">Edit Result</a>
+        <a class="button button-light" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+</section>
+{% endblock %}

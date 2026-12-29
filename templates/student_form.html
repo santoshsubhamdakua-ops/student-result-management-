@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | Student Results{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>{{ page_title }}</h2>
+    <p class="help-text">Enter marks from 0 to 100. A student passes if every subject mark is at least 40.</p>
+
+    <form method="post">
+        <div class="form-grid">
+            <div class="field">
+                <label for="roll_no">Roll Number</label>
+                <input id="roll_no" name="roll_no" required
+                       value="{{ student['Roll No'] if student else '' }}"
+                       {% if student %}readonly{% endif %}>
+            </div>
+            <div class="field">
+                <label for="name">Student Name</label>
+                <input id="name" name="name" required
+                       value="{{ student['Name'] if student else '' }}">
+            </div>
+            <div class="field">
+                <label for="department">Department</label>
+                <input id="department" name="department"
+                       value="{{ student['Department'] if student else 'BCA' }}">
+            </div>
+            <div class="field">
+                <label for="semester">Semester</label>
+                <input id="semester" name="semester" required
+                       value="{{ student['Semester'] if student else '' }}">
+            </div>
+
+            {% for subject in subjects %}
+            <div class="field">
+                <label for="{{ subject }}">{{ subject }} Marks</label>
+                <input id="{{ subject }}" name="{{ subject }}" type="number"
+                       min="0" max="100" step="0.01" required
+                       value="{{ student[subject] if student else '' }}">
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="form-actions">
+            <button class="button" type="submit">Save Result</button>
+            <a class="button button-light" href="{{ url_for('dashboard') }}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
